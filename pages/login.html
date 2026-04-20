@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ResQPet</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-brand">
+      <div class="navbar-logo"><svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm15 0c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zM20 13H4C2.9 13 2 13.9 2 15v1c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5v-1c0-1.1-.9-2-2-2z"/></svg></div>
+      <span class="navbar-name">ResQPet</span>
+    </a>
+    <div class="navbar-actions">
+      <span style="font-size:14px;color:#4A5568;">New here?</span>
+      <a href="signup.html" class="btn btn-primary btn-sm">Sign Up Free</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="card auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 24 24" fill="white" width="22" height="22"><path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm15 0c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zM20 13H4C2.9 13 2 13.9 2 15v1c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5v-1c0-1.1-.9-2-2-2z"/></svg></div>
+      <span class="auth-logo-name">ResQPet</span>
+    </div>
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Sign in to your account to continue.</p>
+
+    <div id="alertBox" class="alert alert-error" style="display:none;margin-bottom:16px;"></div>
+    <div id="successBox" class="alert alert-success" style="display:none;margin-bottom:16px;"></div>
+
+    <form class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <input type="email" class="form-input has-icon" id="email" placeholder="you@email.com" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" style="display:flex;justify-content:space-between;">
+          Password
+          <a href="#" style="font-weight:400;color:#3182CE;font-size:13px;" onclick="forgotPass(event)">Forgot?</a>
+        </label>
+        <div class="password-wrap">
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <input type="password" class="form-input has-icon" id="password" placeholder="••••••••" required />
+            <button type="button" class="toggle-pass" onclick="togglePass()">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#4A5568;">
+        <input type="checkbox" id="remember" style="accent-color:#E53E3E;" />
+        Remember me
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+
+      <p class="auth-link">No account? <a href="signup.html">Sign up free</a></p>
+    </form>
+
+    <!-- Demo hint -->
+    <div style="margin-top:20px;padding:14px;background:#F7FAFC;border-radius:12px;border:1px dashed #E2E8F0;text-align:center;">
+      <p style="font-size:12px;color:#718096;margin-bottom:6px;font-weight:600;">🧪 DEMO — No account needed</p>
+      <button onclick="demoLogin()" class="btn btn-secondary btn-sm" style="font-size:13px;">
+        Try Demo Account
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+function togglePass() {
+  const inp = document.getElementById('password')
+  inp.type = inp.type === 'password' ? 'text' : 'password'
+}
+
+function forgotPass(e) {
+  e.preventDefault()
+  const s = document.getElementById('successBox')
+  s.textContent = '✅ If that email exists, a reset link has been sent.'
+  s.style.display = 'block'
+}
+
+function demoLogin() {
+  const demo = { id: 'demo_user', name: 'Demo User', email: 'demo@resqpet.app', phone: '+91 98765 43210', role: 'both', verificationStatus: 'verified', createdAt: new Date().toISOString() }
+
+  // Seed demo cases
+  const demoCases = [
+    { id: 'CASE-001', reporterEmail: 'demo@resqpet.app', reporterName: 'Demo User', animalType: 'dog', urgency: 'critical', description: 'Injured dog near the main road, bleeding from leg', address: 'Anna Nagar, Chennai', status: 'assigned', createdAt: new Date(Date.now() - 3600000).toISOString() },
+    { id: 'CASE-002', reporterEmail: 'demo@resqpet.app', reporterName: 'Demo User', animalType: 'cat', urgency: 'normal', description: 'Stray cat with injured eye', address: 'T. Nagar, Chennai', status: 'completed', createdAt: new Date(Date.now() - 86400000).toISOString() },
+    { id: 'CASE-003', reporterEmail: 'demo@resqpet.app', reporterName: 'Demo User', animalType: 'bird', urgency: 'low', description: 'Bird found with broken wing in garden', address: 'Adyar, Chennai', status: 'pending', createdAt: new Date(Date.now() - 1800000).toISOString() },
+  ]
+  if (!localStorage.getItem('rq_cases')) localStorage.setItem('rq_cases', JSON.stringify(demoCases))
+
+  Auth.setUser(demo)
+  showToast('Welcome to the demo! 🐾')
+  setTimeout(() => window.location.href = 'dashboard.html', 800)
+}
+
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault()
+  const email = document.getElementById('email').value.trim()
+  const pass = document.getElementById('password').value
+  const alertBox = document.getElementById('alertBox')
+  alertBox.style.display = 'none'
+
+  const users = JSON.parse(localStorage.getItem('rq_users') || '[]')
+  const user = users.find(u => u.email === email)
+
+  if (!user) {
+    alertBox.textContent = 'No account found with that email. Please sign up first.'
+    alertBox.style.display = 'block'; return
+  }
+
+  // Simple auth (no hashing — demo only)
+  Auth.setUser(user)
+  showToast('Welcome back, ' + user.name.split(' ')[0] + '! 🐾')
+  setTimeout(() => window.location.href = 'dashboard.html', 800)
+})
+</script>
+</body>
+</html>

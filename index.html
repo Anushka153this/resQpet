@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResQPet — Real-time Animal Rescue</title>
+  <meta name="description" content="Connect injured animals with nearby volunteer rescuers instantly. Every second counts." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
+</head>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(() => console.log("Service Worker Registered"));
+  }
+</script>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">
+        <svg viewBox="0 0 24 24"><path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm15 0c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zM20 13H4C2.9 13 2 13.9 2 15v1c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5v-1c0-1.1-.9-2-2-2z"/></svg>
+      </div>
+      <span class="navbar-name">ResQPet</span>
+    </a>
+    <div class="navbar-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="pages/features.html">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navbar-actions navbar-auth">
+      <a href="pages/signup.html" class="btn btn-secondary btn-sm">Sign Up</a>
+      <a href="pages/login.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="navbar-toggle" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow fade-up">
+          <div class="hero-dot"></div>
+          <span class="hero-label">Real-time animal rescue</span>
+        </div>
+        <h1 class="fade-up fade-up-1">Every Second<br>Counts for <span>Animals</span></h1>
+        <p class="hero-desc fade-up fade-up-2">ResQPet connects injured animals with nearby volunteer rescuers instantly — like a ride-share app, but for saving lives. Report in seconds, get help in minutes.</p>
+        <div class="hero-actions fade-up fade-up-3">
+          <a href="pages/signup.html" class="btn btn-primary btn-lg">🐾 Report an Animal</a>
+          <a href="pages/features.html" class="btn btn-secondary btn-lg">See How It Works</a>
+        </div>
+        <div class="hero-stats fade-up">
+          <div>
+            <div class="hero-stat-num">2 min</div>
+            <div class="hero-stat-label">Avg. rescuer response</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">5 km</div>
+            <div class="hero-stat-label">Initial search radius</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-label">Always available</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock UI -->
+      <div class="hero-visual fade-up fade-up-2">
+        <div class="hero-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dots">
+              <div class="mockup-dot" style="background:#FC8181"></div>
+              <div class="mockup-dot" style="background:#F6AD55"></div>
+              <div class="mockup-dot" style="background:#68D391"></div>
+            </div>
+            <span class="badge badge-red">🔴 3 Active Cases</span>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#1A202C;margin-bottom:16px;">Nearby Rescues</div>
+          <div class="mockup-case" style="position:relative">
+            <div class="mockup-ping">!</div>
+            <div class="mockup-case-img">🐕</div>
+            <div class="mockup-case-info">
+              <div class="mockup-case-title">Injured dog — Critical</div>
+              <div class="mockup-case-loc">📍 Anna Nagar, 1.2 km away</div>
+            </div>
+            <span class="badge badge-red">1.2km</span>
+          </div>
+          <div class="mockup-case">
+            <div class="mockup-case-img" style="background:linear-gradient(135deg,#BEE3F8,#90CDF4)">🐈</div>
+            <div class="mockup-case-info">
+              <div class="mockup-case-title">Stray cat — Normal</div>
+              <div class="mockup-case-loc">📍 T. Nagar, 2.8 km away</div>
+            </div>
+            <span class="badge badge-blue">2.8km</span>
+          </div>
+          <div class="mockup-case">
+            <div class="mockup-case-img" style="background:linear-gradient(135deg,#C6F6D5,#9AE6B4)">🐦</div>
+            <div class="mockup-case-info">
+              <div class="mockup-case-title">Bird with broken wing</div>
+              <div class="mockup-case-loc">📍 Adyar, 4.1 km away</div>
+            </div>
+            <span class="badge badge-green">4.1km</span>
+          </div>
+          <div style="margin-top:16px;">
+            <div style="background:#E53E3E;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;">
+              ✅ Accept Nearest Request
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY SECTION -->
+<section class="section-sm" style="background:#fff;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Urgency Levels</div>
+      <h2 class="section-title">We Handle Every Situation</h2>
+      <p class="section-desc">Three-tier urgency system ensures the right response for every animal emergency.</p>
+    </div>
+    <div class="urgency-grid">
+      <div class="urgency-card critical">
+        <div class="urgency-emoji">🚨</div>
+        <div class="urgency-title">Critical</div>
+        <div class="urgency-desc">Life-threatening injuries, immediate danger. Rescuers alerted instantly within 5km.</div>
+      </div>
+      <div class="urgency-card normal">
+        <div class="urgency-emoji">⚠️</div>
+        <div class="urgency-title">Normal</div>
+        <div class="urgency-desc">Injured but stable. Standard dispatch to nearest available rescuer.</div>
+      </div>
+      <div class="urgency-card low">
+        <div class="urgency-emoji">🟢</div>
+        <div class="urgency-title">Non-urgent</div>
+        <div class="urgency-desc">Distressed but not injured. Queued for the next available volunteer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Simple Process</div>
+      <h2 class="section-title">From Report to Rescue in Minutes</h2>
+      <p class="section-desc">Our smart dispatch system handles everything automatically, so you can focus on the animal.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num s1">1</div>
+        <div class="step-title">Spot & Report</div>
+        <div class="step-desc">Take a photo, confirm GPS location, and select urgency level. Done in under 30 seconds.</div>
+      </div>
+      <div class="step">
+        <div class="step-num s2">2</div>
+        <div class="step-title">Auto Dispatch</div>
+        <div class="step-desc">Our system instantly notifies all verified rescuers within 5km simultaneously.</div>
+      </div>
+      <div class="step">
+        <div class="step-num s3">3</div>
+        <div class="step-title">Live Tracking</div>
+        <div class="step-desc">Watch the rescuer's real-time location on the map. Get ETA updates every 30 seconds.</div>
+      </div>
+      <div class="step">
+        <div class="step-num s4">4</div>
+        <div class="step-title">Rescue Complete</div>
+        <div class="step-desc">Receive a full case report with outcome, photos, and vet details when done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES PREVIEW -->
+<section class="section" style="background:#fff;" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Features</div>
+      <h2 class="section-title">Built for Real Emergencies</h2>
+      <p class="section-desc">Every feature is designed for speed, reliability, and ease-of-use under stress.</p>
+    </div>
+    <div class="features-grid">
+      <div class="card card-hover feature-card">
+        <div class="feature-icon red">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div class="feature-title">Smart Location Dispatch</div>
+        <div class="feature-desc">Automatically finds and notifies the nearest available rescuer. Radius expands if no response within 3 minutes.</div>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon blue">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/></svg>
+        </div>
+        <div class="feature-title">Rescuer Verification</div>
+        <div class="feature-desc">All rescuers are verified before they can accept cases. Ensuring safe, trusted help for every animal.</div>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon green">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <div class="feature-title">In-app Messaging</div>
+        <div class="feature-desc">Direct communication between reporters and rescuers. Share photos, updates, and coordinate in real time.</div>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon red">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <div class="feature-title">Live Status Updates</div>
+        <div class="feature-desc">Real-time status: En Route → On Scene → Animal Secured → At Vet → Completed. Never wonder what's happening.</div>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon blue">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <div class="feature-title">Full Case History</div>
+        <div class="feature-desc">Every rescue is documented with photos, timeline, vet notes, and outcome. Perfect for animal welfare organizations.</div>
+      </div>
+      <div class="card card-hover feature-card">
+        <div class="feature-icon green">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+        <div class="feature-title">Offline Support</div>
+        <div class="feature-desc">Reports are saved locally and auto-submitted when connectivity is restored. Works even with poor signal.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="pages/features.html" class="btn btn-primary btn-lg">Explore All Features →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section">
+      <h2>Ready to Save an Animal?</h2>
+      <p>Join thousands of reporters and rescuers making a difference every day.</p>
+      <div class="cta-btns">
+        <a href="pages/signup.html" class="btn btn-outline-white btn-lg">Sign Up as Reporter</a>
+        <a href="pages/signup.html?role=rescuer" class="btn btn-lg" style="background:#fff;color:#E53E3E;">Become a Rescuer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="navbar-brand" style="margin-bottom:0">
+          <div class="navbar-logo"><svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm15 0c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zM20 13H4C2.9 13 2 13.9 2 15v1c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5v-1c0-1.1-.9-2-2-2z"/></svg></div>
+          <span class="navbar-name" style="color:#fff">ResQPet</span>
+        </div>
+        <p>Real-time animal rescue coordination. Connecting Good Samaritans with volunteer rescuers to save animals in need.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="pages/features.html">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="pages/signup.html">Sign Up</a>
+        <a href="pages/login.html">Login</a>
+      </div>
+      <div class="footer-col">
+        <h4>For Rescuers</h4>
+        <a href="pages/signup.html?role=rescuer">Become a Rescuer</a>
+        <a href="#">Verification Process</a>
+        <a href="#">Rescuer Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="mailto:support@resqpet.app">support@resqpet.app</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ResQPet. Made with ❤️ for animals.</span>
+      <span>🐾 Every second counts</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Redirect logged-in users from home to dashboard
+  document.addEventListener('DOMContentLoaded', () => {
+    const user = Auth.getUser()
+    if (user) {
+      const authBtns = document.querySelector('.navbar-auth')
+      if (authBtns) {
+        authBtns.innerHTML = `
+          <a href="pages/dashboard.html" class="btn btn-secondary btn-sm">Dashboard</a>
+          <div class="avatar-circle" onclick="window.location='pages/dashboard.html'">${user.name[0].toUpperCase()}</div>`
+      }
+    }
+  })
+</script>
+</body>
+</html>
